@@ -100,7 +100,7 @@ export default function BusinessesPage() {
       </div>
 
       {/* 3 KPI Stat Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
         <AccentStatCard label="Partner businesses" value={businesses.length} tone="purple" />
         <AccentStatCard label="Active partners" value={activePartners} tone="green" />
         <AccentStatCard label="Avg. rating" value={avgRating} tone="amber" />

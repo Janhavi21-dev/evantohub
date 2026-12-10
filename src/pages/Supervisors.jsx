@@ -93,7 +93,7 @@ export default function SupervisorsPage() {
       </div>
 
       {/* 3 KPI Stat Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
         <AccentStatCard label="Total supervisors" value={supervisors.length} tone="purple" />
         <AccentStatCard label="Active today" value={activeCount} tone="green" />
         <AccentStatCard label="Assigned staff" value={totalAssignedStaff} tone="amber" />

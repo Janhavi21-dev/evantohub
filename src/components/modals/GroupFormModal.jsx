@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
+import ModalPortal from "../common/ModalPortal";
 
 const WIDE_STATUS_STYLES = {
   Working: {
@@ -88,10 +89,11 @@ export default function GroupFormModal({
   const isEdit = Boolean(initialData?.id);
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
-      onClick={onClose}
-    >
+    <ModalPortal open={open} onClose={onClose}>
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
+        onClick={onClose}
+      >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
@@ -211,6 +213,7 @@ export default function GroupFormModal({
           </button>
         </div>
       </form>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

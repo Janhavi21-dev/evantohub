@@ -3,6 +3,7 @@ import { Search, Filter, Eye, Pencil, MoreHorizontal, X } from "lucide-react";
 import { AccentStatCard } from "../components/common/StatCard";
 import StatusBadge from "../components/common/StatusBadge";
 import DetailModal from "../components/common/DetailModal";
+import ModalPortal from "../components/common/ModalPortal";
 import PaginationBar from "../components/PaginationBar";
 import { INITIAL_USERS } from "../data/mockData";
 
@@ -65,7 +66,7 @@ export default function UsersPage() {
       </div>
 
       {/* 3 KPI Stat Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
         <AccentStatCard label="Total users" value={users.length} tone="purple" />
         <AccentStatCard label="Active users" value={activeCount} tone="green" />
         <AccentStatCard label="Inactive users" value={inactiveCount} tone="amber" />
@@ -222,16 +223,17 @@ export default function UsersPage() {
       />
 
       {/* Quick Edit User Modal */}
-      {editUser && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-[2px] p-4"
-          onClick={() => setEditUser(null)}
-        >
-          <form
-            onSubmit={handleSaveEdit}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md max-h-[82vh] bg-white rounded-[22px] border border-[#ECECF4] shadow-2xl flex flex-col overflow-hidden animate-fade-in"
+      <ModalPortal open={Boolean(editUser)} onClose={() => setEditUser(null)}>
+        {editUser && (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
+            onClick={() => setEditUser(null)}
           >
+            <form
+              onSubmit={handleSaveEdit}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md max-h-[82vh] bg-white rounded-[22px] border border-[#ECECF4] shadow-2xl flex flex-col overflow-hidden animate-fade-in"
+            >
             <div className="shrink-0 px-5 py-4 border-b border-[#F1F1F7] flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-[#11121A]">Edit User</h3>
@@ -318,9 +320,10 @@ export default function UsersPage() {
                 </button>
               </div>
             </div>
-          </form>
-        </div>
-      )}
+            </form>
+          </div>
+        )}
+      </ModalPortal>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { MapPin, ChevronDown, Check } from "lucide-react";
+import ModalPortal from "../common/ModalPortal";
 
 const DEFAULT_OWNERS = [
   "Saffron Hospitality",
@@ -99,10 +100,11 @@ export default function EventFormModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
-      onClick={onClose}
-    >
+    <ModalPortal open={open} onClose={onClose}>
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
+        onClick={onClose}
+      >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
@@ -457,6 +459,7 @@ export default function EventFormModal({
           </div>
         </div>
       </form>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

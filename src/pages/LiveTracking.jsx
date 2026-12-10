@@ -359,7 +359,7 @@ export default function LiveTrackingPage() {
           </div>
           {/* Floating Selected Staff Info Card */}
           {activeMember && (
-            <div className="absolute top-16 right-4 z-20 w-[290px] sm:w-[320px] bg-white/98 backdrop-blur rounded-2xl border border-[#ECECF4] shadow-xl p-4 animate-fade-in">
+            <div className="absolute top-16 right-4 z-20 w-[290px] sm:w-[320px] bg-white backdrop-blur rounded-2xl border border-[#ECECF4] shadow-xl p-4 animate-fade-in">
               <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#F2F2F8]">
                 <div className="flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-full bg-[#F1EEFE] text-[#5E3CE8] text-xs font-bold flex items-center justify-center shrink-0">

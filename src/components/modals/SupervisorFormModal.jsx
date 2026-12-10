@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Plus, ChevronDown } from "lucide-react";
+import ModalPortal from "../common/ModalPortal";
 
 const DEFAULT_BUSINESSES = [
   "Saffron Hospitality",
@@ -87,10 +88,11 @@ export default function SupervisorFormModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
-      onClick={onClose}
-    >
+    <ModalPortal open={open} onClose={onClose}>
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
+        onClick={onClose}
+      >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
@@ -331,6 +333,7 @@ export default function SupervisorFormModal({
           </div>
         </div>
       </form>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

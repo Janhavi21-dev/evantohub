@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { X, ChevronDown } from "lucide-react";
+import ModalPortal from "../common/ModalPortal";
 
 const METHODS = ["Bank Transfer", "UPI", "Card", "Cash"];
 const STATUSES = ["Paid", "Partially Paid", "Pending"];
@@ -58,10 +59,11 @@ export default function PaymentFormModal({ open, onClose, onSave }) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
-      onClick={onClose}
-    >
+    <ModalPortal open={open} onClose={onClose}>
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
+        onClick={onClose}
+      >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
@@ -223,6 +225,7 @@ export default function PaymentFormModal({ open, onClose, onSave }) {
           </div>
         </div>
       </form>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

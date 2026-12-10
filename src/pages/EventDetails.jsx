@@ -803,7 +803,7 @@ export default function EventDetailsPage({ event, onBack, onUpdateEvent }) {
             </div>
 
             {/* 3 Attendance Count Summary Pills */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
               <div className="rounded-xl border border-[#ECECF4] bg-[#FCFCFE] px-4 py-3 flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-medium text-[#5B5E73]">
                   <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
@@ -1026,27 +1026,27 @@ export default function EventDetailsPage({ event, onBack, onUpdateEvent }) {
       {activeTab === "payments" && (
         <div className="space-y-5">
           {/* 3 Payment KPI Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="eh-card p-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+            <div className="eh-card p-4 sm:p-5">
               <p className="text-xs font-medium text-[#7c8094]">Total event amount</p>
-              <p className="mt-2 text-2xl font-bold text-[#11121A]">
+              <p className="mt-2 text-xl sm:text-2xl font-bold text-[#11121A]">
                 {formatINR(totalEventAmount)}
               </p>
-              <p className="mt-2 text-[11px] text-[#8C90A4]">Recorded payment amount</p>
+              <p className="mt-1.5 sm:mt-2 text-[11px] text-[#8C90A4]">Recorded payment amount</p>
             </div>
-            <div className="eh-card p-5">
+            <div className="eh-card p-4 sm:p-5">
               <p className="text-xs font-medium text-[#7c8094]">Amount received</p>
-              <p className="mt-2 text-2xl font-bold text-[#11121A]">
+              <p className="mt-2 text-xl sm:text-2xl font-bold text-[#11121A]">
                 {formatINR(amountReceived)}
               </p>
-              <p className="mt-2 text-[11px] text-[#8C90A4]">Recorded payment amount</p>
+              <p className="mt-1.5 sm:mt-2 text-[11px] text-[#8C90A4]">Recorded payment amount</p>
             </div>
-            <div className="eh-card p-5">
+            <div className="eh-card p-4 sm:p-5 col-span-2 md:col-span-1">
               <p className="text-xs font-medium text-[#7c8094]">Balance pending</p>
-              <p className="mt-2 text-2xl font-bold text-[#11121A]">
+              <p className="mt-2 text-xl sm:text-2xl font-bold text-[#11121A]">
                 {formatINR(balancePending)}
               </p>
-              <p className="mt-2 text-[11px] text-[#8C90A4]">Payment pending</p>
+              <p className="mt-1.5 sm:mt-2 text-[11px] text-[#8C90A4]">Payment pending</p>
             </div>
           </div>
 

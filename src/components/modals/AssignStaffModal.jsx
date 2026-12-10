@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import StatusBadge from "../common/StatusBadge";
+import ModalPortal from "../common/ModalPortal";
 
 function getInitials(name = "") {
   return name
@@ -41,10 +42,11 @@ export default function AssignStaffModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
-      onClick={onClose}
-    >
+    <ModalPortal open={open} onClose={onClose}>
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
+        onClick={onClose}
+      >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
@@ -134,6 +136,7 @@ export default function AssignStaffModal({
           </div>
         </div>
       </form>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

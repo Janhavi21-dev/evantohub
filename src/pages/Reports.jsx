@@ -97,14 +97,16 @@ export default function ReportsPage() {
       </div>
 
       {/* 4 KPI Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         {REPORT_SUMMARY.kpis.map((kpi) => (
-          <div key={kpi.label} className="eh-card p-6">
-            <p className="text-xs font-medium text-[#7c8094]">{kpi.label}</p>
-            <p className="mt-2.5 text-[30px] font-bold text-[#11121A] leading-none tracking-tight">
+          <div key={kpi.label} className="eh-card p-4 sm:p-6">
+            <p className="text-xs font-medium text-[#7c8094] truncate">{kpi.label}</p>
+            <p className="mt-2 sm:mt-2.5 text-2xl sm:text-[30px] font-bold text-[#11121A] leading-none tracking-tight">
               {kpi.value}
             </p>
-            <p className="mt-3 text-xs font-semibold text-[#168A53]">{kpi.growth}</p>
+            <p className="mt-2.5 sm:mt-3 text-[11px] sm:text-xs font-semibold text-[#168A53] truncate">
+              {kpi.growth}
+            </p>
           </div>
         ))}
       </div>

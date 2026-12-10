@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Plus, ChevronDown } from "lucide-react";
+import ModalPortal from "../common/ModalPortal";
 
 const DEFAULT_SUPERVISORS = ["Neeraj Kulkarni", "Meera Joshi", "Rohan Deshmukh"];
 const DEFAULT_AREAS = ["Baner", "Koregaon Park", "Kalyani Nagar", "Viman Nagar"];
@@ -84,10 +85,11 @@ export default function StaffFormModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
-      onClick={onClose}
-    >
+    <ModalPortal open={open} onClose={onClose}>
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
+        onClick={onClose}
+      >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
@@ -401,6 +403,7 @@ export default function StaffFormModal({
           </div>
         </div>
       </form>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

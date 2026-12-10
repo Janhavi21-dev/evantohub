@@ -118,7 +118,7 @@ export default function DashboardPage({ onOpenEvent }) {
         </div>
       )}
       {/* 4 KPI Cards Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         {[
           {
             label: "Total Employees",
@@ -147,26 +147,26 @@ export default function DashboardPage({ onOpenEvent }) {
         ].map(({ label, value, sub, Icon }) => (
           <div
             key={label}
-            className="group eh-kpi-card p-6 flex flex-col justify-between min-h-[146px] cursor-pointer"
+            className="group eh-kpi-card p-4 sm:p-6 flex flex-col justify-between min-h-[126px] sm:min-h-[146px] cursor-pointer"
           >
             <div
               className="pointer-events-none absolute -right-10 -bottom-10 w-36 h-36 rounded-full border-[18px] border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
               aria-hidden="true"
             />
-            <div className="relative z-10 flex items-start justify-between">
-              <div>
-                <p className="text-[13px] font-medium text-[#7c8094] group-hover:text-white/85 transition-colors">
+            <div className="relative z-10 flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-xs sm:text-[13px] font-medium text-[#7c8094] group-hover:text-white/85 transition-colors truncate">
                   {label}
                 </p>
-                <p className="mt-2.5 text-[34px] font-bold text-[#11121A] group-hover:text-white leading-none tracking-tight transition-colors">
+                <p className="mt-2 sm:mt-2.5 text-[26px] sm:text-[34px] font-bold text-[#11121A] group-hover:text-white leading-none tracking-tight transition-colors">
                   {value}
                 </p>
               </div>
-              <div className="w-11 h-11 rounded-2xl bg-[#F2EEFF] group-hover:bg-white text-[#5E3CE8] flex items-center justify-center shadow-none group-hover:shadow-sm transition-all">
-                <Icon className="w-5 h-5" strokeWidth={1.9} />
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#F2EEFF] group-hover:bg-white text-[#5E3CE8] flex items-center justify-center shadow-none group-hover:shadow-sm transition-all shrink-0">
+                <Icon className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.9} />
               </div>
             </div>
-            <p className="relative z-10 mt-5 text-xs font-medium text-[#7c8094] group-hover:text-white/80 transition-colors">
+            <p className="relative z-10 mt-3.5 sm:mt-5 text-[11px] sm:text-xs font-medium text-[#7c8094] group-hover:text-white/80 transition-colors truncate">
               {sub}
             </p>
           </div>

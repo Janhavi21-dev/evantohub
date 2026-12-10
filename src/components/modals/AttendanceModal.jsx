@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
-
+import ModalPortal from "../common/ModalPortal";
 const EMPTY_FORM = {
   staffId: "",
   eventName: "",
@@ -10,7 +10,6 @@ const EMPTY_FORM = {
   checkOut: "",
   checkOutLocation: "",
 };
-
 function formatTime12(val) {
   if (!val) return "—";
   const [hStr, mStr] = val.split(":");
@@ -66,10 +65,11 @@ export default function AttendanceModal({ open, staffOptions = [], onClose, onSa
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
-      onClick={onClose}
-    >
+    <ModalPortal open={open} onClose={onClose}>
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
+        onClick={onClose}
+      >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
@@ -209,6 +209,7 @@ export default function AttendanceModal({ open, staffOptions = [], onClose, onSa
           </div>
         </div>
       </form>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

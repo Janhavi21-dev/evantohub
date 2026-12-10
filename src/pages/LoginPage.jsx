@@ -3,15 +3,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { Eye, EyeOff, Lock, Mail, AlertCircle, Check } from "lucide-react";
 import { loginThunk, clearError } from "../redux/authSlice";
 import EvantoHubLogo from "../components/common/EvantoHubLogo";
-
 export default function LoginPage({ onLoginSuccess }) {
   const dispatch = useDispatch();
   const { status, error } = useSelector((state) => state.auth);
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-
   const loading = status === "loading";
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   const isPasswordValid = password.length >= 4;

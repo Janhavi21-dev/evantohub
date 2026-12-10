@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Plus, MapPin, ChevronDown, Check } from "lucide-react";
+import ModalPortal from "../common/ModalPortal";
 
 const GROUP_OPTIONS = ["Hospitality", "Catering", "Decor & Setup", "Full Service"];
 const STATUS_OPTIONS = ["Active", "Inactive"];
@@ -80,10 +81,11 @@ export default function BusinessFormModal({ open, initialData, onClose, onSave }
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
-      onClick={onClose}
-    >
+    <ModalPortal open={open} onClose={onClose}>
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4"
+        onClick={onClose}
+      >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
@@ -412,6 +414,7 @@ export default function BusinessFormModal({ open, initialData, onClose, onSave }
           </div>
         </div>
       </form>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

@@ -2,10 +2,8 @@
 // src/redux/api/apiSlice.js
 // Central RTK Query base API slice. Plug backend endpoints into feature APIs.
 // ─────────────────────────────────────────────────────────────────────────────
-
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { API_BASE } from "../apiClient";
-
 export function unwrapData(response) {
   if (!response) return response;
   if (Array.isArray(response)) return response;
@@ -15,7 +13,6 @@ export function unwrapData(response) {
   if (Array.isArray(response?.results)) return response.results;
   return response;
 }
-
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
